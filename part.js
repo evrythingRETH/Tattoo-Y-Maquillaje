@@ -451,7 +451,7 @@ if (part.story) {
     <h2 class="label">02 — Continúa en tu celular</h2>
     <div class="story-block">
       <p class="lede">${qrCaption}</p>
-      <div class="qr-placeholder" role="img" aria-label="Aquí va el código QR"></div>
+      <img class="qr-code" src="images/qr-bitly.png" alt="Código QR para abrir la página en el celular">
       <p class="lede">${imageCaption}</p>
       <img class="story-poster" src="${image}" alt="${imageAlt}">
     </div>`;
