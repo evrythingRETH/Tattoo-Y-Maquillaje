@@ -1,0 +1,11 @@
+Model Information:
+* title:	Mr egg (chicken gun)
+* source:	https://sketchfab.com/3d-models/mr-egg-chicken-gun-8ae4f148986b46288bedc378fbca10cb
+* author:	GarryMan (https://sketchfab.com/GARRYMAN)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Mr egg (chicken gun)" (https://sketchfab.com/3d-models/mr-egg-chicken-gun-8ae4f148986b46288bedc378fbca10cb) by GarryMan (https://sketchfab.com/GARRYMAN) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

@@ -1,143 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Estudio de imagen</title>
-    <link rel="stylesheet" href="css/main.css" />
-  </head>
-  <body>
-    <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
-
-    <section id="intro" class="intro" aria-labelledby="intro-titulo">
-      <div class="intro-caja">
-        <p class="etiqueta">Consola de imagen</p>
-        <h1 id="intro-titulo">Estudio XR</h1>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-          ad minim veniam, quis nostrud exercitation ullamco laboris.
-        </p>
-        <button type="button" id="saltar-intro">Abrir estudio</button>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modificaciones Corporales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- intro pop-up (first in the page so keyboard users reach "skip" first) -->
+  <div class="intro hidden" id="intro" role="dialog" aria-modal="true" aria-labelledby="introLabel" aria-describedby="introText">
+    <div class="intro-box">
+      <span class="label" id="introLabel">Introducción</span>
+      <p id="introText">Proyecto basado en el impacto sociocultural de las modificaciones corporales. Nuestros cuerpos también pueden ser considerados lienzos.</p>
+      <div class="intro-progress" aria-hidden="true"><i></i></div>
+      <div class="intro-foot">
+        <span class="hint" id="introHint">Se cierra sola · Pasa el cursor para pausar</span>
+        <button class="text-btn skip" id="introSkip">OMITIR</button>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <div id="app" class="app" hidden>
-      <header class="barra">
-        <nav class="menu-sistema" aria-label="Menú de la consola">
-          <button type="button" data-menu="archivo" aria-pressed="false">Archivo</button>
-          <button type="button" data-menu="estudio">Estudio</button>
-          <button type="button" data-menu="vision" aria-pressed="false">Visión</button>
-        </nav>
-        <p class="marca">Estudio de imagen</p>
-        <p class="serie" id="serie">XR-2040 · Cuerpo</p>
+  <main class="home" id="home">
+    <!-- sidebar: always visible on large screens, a slide-out panel on small ones -->
+    <aside class="sidebar" id="sidebar" aria-label="Controles del modelo">
+      <button class="close side-close" id="sideClose" aria-label="Cerrar menú">
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>
+      </button>
+
+      <section class="side-group" aria-labelledby="viewHeading">
+        <h2 class="label" id="viewHeading">Vista</h2>
+        <div class="seg" role="group" aria-labelledby="viewHeading">
+          <button data-view="body" aria-pressed="false">Cuerpo</button>
+          <button data-view="xray" aria-pressed="true">Rayos X</button>
+          <button data-view="skeleton" aria-pressed="false">Esqueleto</button>
+        </div>
+      </section>
+
+      <section class="side-group" aria-labelledby="partsHeading">
+        <h2 class="label" id="partsHeading">Puntos de interés</h2>
+        <ul class="part-list">
+          <li><button data-part="head"><span class="num" aria-hidden="true">01</span>Cabeza</button></li>
+          <li><button data-part="arm"><span class="num" aria-hidden="true">02</span>Brazo derecho</button></li>
+          <li><button data-part="thigh"><span class="num" aria-hidden="true">03</span>Muslo izquierdo</button></li>
+          <li><button data-part="abdomen"><span class="num" aria-hidden="true">04</span>Abdomen</button></li>
+        </ul>
+      </section>
+
+      <section class="side-group" aria-labelledby="rotateHeading">
+        <h2 class="label" id="rotateHeading">Rotar</h2>
+        <div class="controls">
+          <button class="icon-btn" id="rotLeft" aria-label="Girar a la izquierda">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6"/><path d="M3 2.5v3h3"/></svg>
+          </button>
+          <button class="icon-btn" id="rotRight" aria-label="Girar a la derecha">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6"/><path d="M13 2.5v3h-3"/></svg>
+          </button>
+        </div>
+        <button class="text-btn" id="motionToggle">Pausar animación</button>
+      </section>
+
+      <section class="side-group" aria-labelledby="zoomHeading">
+        <div class="zoom-head">
+          <h2 class="label" id="zoomHeading"><label for="zoom">Zoom</label></h2>
+          <output class="label ink" id="zoomOut" for="zoom">1.0×</output>
+        </div>
+        <input class="zoom" id="zoom" type="range" min="1" max="4" step="0.1" value="1" aria-describedby="zoomHelp" aria-valuetext="1.0 veces">
+        <p class="side-note" id="zoomHelp">Con el zoom activo, arrastra el modelo o usa las flechas del teclado para moverlo.</p>
+      </section>
+    </aside>
+
+    <div class="stage-wrap">
+      <div id="stage" role="img" aria-label="Escaneo 3D translúcido azul claro de un cuerpo humano, con el esqueleto visible en su interior, mostrado como una nube de puntos."></div>
+      <div class="hover-notes" id="hoverNotes" aria-hidden="true">
+        <p>Hecho con RealityScan</p>
+        <p>Maquillaje: Dalia Thornburgh</p>
+        <p>Tatuajes: Kennereth Ramos</p>
+        <p>Hay diferentes puntos de interés en quienes somos y, muchas veces, eso se asocia con nuestra identidad.</p>
+        <p>Por ello, decidimos hacer este proyecto, de algo que está presente en todos nosotros: nuestra identidad como personas.</p>
+      </div>
+
+      <header class="home-header">
+        <h1 class="site-title" lang="es">Modificaciones Corporales</h1>
+        <p class="subtitle" lang="es">Un proyecto que investiga las relaciones que las personas tienen con sus modificaciones corporales como tatuajes y maquillaje</p>
       </header>
 
-      <div class="puesto">
-        <aside class="panel-lat" aria-label="Modalidad">
-          <p class="placa-titulo">Modalidad</p>
-          <div class="modalidades" role="group" aria-label="Modalidad de color">
-            <button type="button" data-modo="ct" aria-pressed="false">Esqueleto</button>
-            <button type="button" data-modo="xr" aria-pressed="true">Rayos X</button>
-            <button type="button" data-modo="mr" aria-pressed="false">Humano</button>
-            <button type="button" data-modo="us" aria-pressed="false">US</button>
-          </div>
-          <p class="modo-nota" id="modo-nota">Volumen azul de rayos X.</p>
-        </aside>
-
-        <main id="contenido">
-          <h1 class="solo-lectores" id="titulo-app" tabindex="-1">Figura en rayos X</h1>
-          <p class="pista" id="pista-figura">
-            Arrastra para girar la figura. Con el foco en ella, las flechas también giran. Más y menos cambian el zoom. Esc vuelve al cuerpo.
-          </p>
-          <div class="escenario" id="escenario">
-            <p id="estado-modelo" class="estado">Adquiriendo estudio…</p>
-            <canvas id="escena" tabindex="0" aria-label="Figura del cuerpo. Arrastra o usa las flechas para girar." aria-describedby="pista-figura"></canvas>
-            <div class="marco" aria-hidden="true"></div>
-            <p id="aviso" class="solo-lectores" aria-live="polite"></p>
-            <aside id="placa-zona" class="placa-zona" hidden>
-              <p class="placa-kicker" id="zona-kicker">SC1</p>
-              <h2 class="placa-nombre" id="zona-nombre">Cabeza</h2>
-              <p class="placa-nota" id="zona-nota"></p>
-              <a id="zona-lamina" class="lamina" hidden>Ver lámina</a>
-            </aside>
-            <p class="ayuda" id="ayuda">Arrastra para girar</p>
-            <aside id="panel-archivo" class="placa-zona placa-archivo" hidden>
-              <p class="placa-kicker">Archivo</p>
-              <h2 class="placa-nombre">DX-2040</h2>
-              <p class="placa-nota">Serie local del cuerpo. Sigue en esta consola hasta que cierres el archivo.</p>
-            </aside>
-            <button type="button" id="volver-cuerpo" class="volver-cuerpo volver-flotante" hidden>
-              <span class="volver-flecha" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18">
-                  <path d="M15 6 L9 12 L15 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M10 12 H19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-                </svg>
-              </span>
-              <span class="volver-texto">
-                <strong>Volver al cuerpo</strong>
-                <small>Vista completa · Esc</small>
-              </span>
-            </button>
-            <div id="senal" class="senal" hidden>
-              <svg class="senal-svg" aria-hidden="true">
-                <line id="senal-linea"></line>
-                <polyline id="senal-punta"></polyline>
-              </svg>
-              <p id="senal-texto" class="senal-texto">
-                <span>Lorem ipsum dolor sit amet,</span>
-                <span>consectetur adipiscing elit.</span>
-                <span>Sed do eiusmod tempor.</span>
-              </p>
-            </div>
-            <div class="hotspots">
-              <button type="button" class="hotspot" data-zona="cabeza" id="hot-cabeza" hidden>Cabeza</button>
-              <button type="button" class="hotspot" data-zona="brazo" id="hot-brazo" hidden>Brazo</button>
-              <button type="button" class="hotspot" data-zona="pecho" id="hot-pecho" hidden>Pecho</button>
-            </div>
-          </div>
-        </main>
-
-        <aside class="panel-lat panel-datos" aria-label="Datos del estudio">
-          <p class="placa-titulo">Nivel de ampliación</p>
-          <p class="nivel" id="nivel">1.00</p>
-          <div class="zoom-controles">
-            <button type="button" id="alejar" aria-label="Alejar">−</button>
-            <button type="button" id="acercar" aria-label="Acercar">+</button>
-          </div>
-          <label class="control">Zoom
-            <input id="zoom-rango" type="range" min="70" max="600" value="100" aria-label="Nivel de zoom">
-          </label>
-          <label class="control">Foco
-            <input id="foco" type="range" min="0" max="100" value="100" aria-label="Foco de la imagen">
-          </label>
-          <table>
-            <caption class="solo-lectores">Estudio de demostración</caption>
-            <tbody>
-              <tr><th scope="row">Estudio</th><td id="dato-estudio">Demostración</td></tr>
-              <tr><th scope="row">ID</th><td id="dato-id">DX-2040</td></tr>
-              <tr><th scope="row">Serie</th><td id="dato-serie">Cuerpo</td></tr>
-              <tr><th scope="row">Corte</th><td id="dato-corte">Vista completa</td></tr>
-            </tbody>
-          </table>
-          <div class="escala" aria-hidden="true"><span>K20</span><span>K100</span></div>
-        </aside>
+      <div class="corner bl">
+        <button class="text-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">Menú</button>
+      </div>
+      <div class="corner br">
+        <p class="label hints" id="hints">Arrastra para girar<br>Elige un punto para acercarte</p>
+        <p class="label" id="ptCount" style="margin:0">Escaneo 01 / Cuerpo humano</p>
       </div>
 
-      <nav class="tira" aria-label="Zonas del cuerpo">
-        <button type="button" data-zona="cabeza" aria-pressed="false"><span class="tira-codigo">SC1</span><span class="tira-nombre">Cabeza</span></button>
-        <button type="button" data-zona="brazo" aria-pressed="false"><span class="tira-codigo">SC2</span><span class="tira-nombre">Brazo</span></button>
-        <button type="button" data-zona="pecho" aria-pressed="false"><span class="tira-codigo">SC3</span><span class="tira-nombre">Pecho</span></button>
-      </nav>
+      <!-- hotspot pop-up -->
+      <section class="part-card" id="partCard" role="dialog" aria-labelledby="partName" aria-describedby="partDesc">
+        <button class="close" id="partClose" aria-label="Cerrar y alejar">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>
+        </button>
+        <span class="index label" id="partIndex" aria-hidden="true">01</span>
+        <h2 id="partName">Cabeza</h2>
+        <p id="partDesc">El maquillaje juega un papel importante en las comunidades alternativas debido a su accesibilidad y el papel histórico que ha jugado en marcarse como “diferente”. Esta sección del proyecto se centra en explorar la autoexpresión a través del maquillaje.</p>
+        <a class="text-btn continue" id="partLink" href="part.html?part=head">Continuar a la página<span class="sr-only" id="partLinkName">: Cabeza</span> <span class="arrow" aria-hidden="true">→</span></a>
+      </section>
     </div>
+  </main>
 
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "./vendor/three.module.js"
-        }
-      }
-    </script>
-    <script type="module" src="js/main.js"></script>
-  </body>
+  <script type="module" src="app.js?v=5"></script>
+</body>
 </html>

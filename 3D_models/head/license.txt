@@ -1,0 +1,11 @@
+Model Information:
+* title:	Head Low Poly
+* source:	https://sketchfab.com/3d-models/head-low-poly-b203c473119349939d2a29d025f720d2
+* author:	micfeli03 (https://sketchfab.com/micfeli03)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Head Low Poly" (https://sketchfab.com/3d-models/head-low-poly-b203c473119349939d2a29d025f720d2) by micfeli03 (https://sketchfab.com/micfeli03) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
