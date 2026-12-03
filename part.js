@@ -34,35 +34,45 @@ const PARTS = {
   },
   arm: {
     name: 'Brazo derecho',
-    desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero, sed cursus ante dapibus diam. Sed nisi nulla, quis sem at nibh elementum imperdiet. Duis sagittis ipsum, praesent mauris fusce nec tellus sed augue semper porta. Mauris massa vestibulum lacinia arcu eget nulla.',
+    desc: 'La necesidad de remoción puede venir desde diferentes ángulos.',
     models: [{
       src: '3D_models/arm/brazo.glb',
       label: 'brazo',
     }],
-    chart: {
-      title: 'Lorem ipsum, por sesión',
-      sub: 'Datos inventados · conteo',
-      data: [['s01', 18], ['s02', 26], ['s03', 22], ['s04', 39], ['s05', 33], ['s06', 47], ['s07', 41], ['s08', 52]],
+    flourish: {
+      id: '31091669',
+      title: 'Tiempo y costo para eliminar un tatuaje',
+      sub: 'Por tipo de tatuaje · años y pesos mexicanos',
+      note: 'Los trazos finos, la tinta blanca y los nombres se borran en menos tiempo y con un costo más bajo.\nEl realismo, el black and grey y el tradicional americano concentran más tinta, así que el láser tarda de cinco a doce años.\nEl rango va de unos 3,000 a 16,000 pesos: el estilo y la densidad de la tinta marcan tanto la duración como el precio.',
     },
   },
   thigh: {
     name: 'Muslo izquierdo',
-    desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero, sed cursus ante dapibus diam. Sed nisi nulla, quis sem at nibh elementum imperdiet. Duis sagittis ipsum, praesent mauris fusce nec tellus sed augue semper porta. Mauris massa vestibulum lacinia arcu eget nulla.',
+    desc: 'Se realizó una encuesta para poder saber sobre los tatuajes a nuestro alrededor.',
     models: [{
       // FBX from Blender; its texture (kenn_tattoo_1_u0_v0_diffuse.png) isn't
       // embedded — drop it in 3D_models/ next to the .fbx and it will load
       src: '3D_models/musloo.fbx',
       label: 'muslo',
     }],
-    chart: {
-      title: 'Lorem ipsum, por categoría',
-      sub: 'Datos inventados · porcentaje',
-      data: [['alpha', 12], ['beta', 28], ['gamma', 19], ['delta', 9], ['epsilon', 24], ['zeta', 8]],
+    flourish: {
+      id: '31134912',
+      kind: 'sankey',
+      title: 'Encuesta: tatuajes, edad y estilo',
+      sub: 'Respuestas enlazadas · quién tiene tatuajes, a qué edad y de qué estilo',
+      note: 'Casi todas las respuestas son de personas de 18 a 24 años, y la mayoría ya tiene varios tatuajes.\nEn ese grupo el estilo que más se repite es la línea fina o minimalista.\nEntre los 25 y los 49 años hay pocas respuestas, repartidas entre línea fina, neotradicional y realismo.',
     },
   },
   abdomen: {
     name: 'Abdomen',
-    desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero, sed cursus ante dapibus diam. Sed nisi nulla, quis sem at nibh elementum imperdiet. Duis sagittis ipsum, praesent mauris fusce nec tellus sed augue semper porta. Mauris massa vestibulum lacinia arcu eget nulla.',
+    desc: '',
+    story: {
+      reflection: 'El tatuaje y el maquillaje parten del mismo impulso: usar el cuerpo para decir quién se es. El maquillaje cambia con el día; el tatuaje se queda. Juntos arman una identidad que se elige, se muestra y se reconoce.',
+      qrCaption: 'Escanea este código con tu celular.',
+      imageCaption: 'Ahora dirige tu celular hacia esta imagen',
+      image: 'images/tatuajes-identidad.png',
+      imageAlt: 'Cartel: los tatuajes como identidad visual, con el dato de Ötzi',
+    },
     models: [{
       src: '3D_models/abs.glb',
       label: 'abdomen',
@@ -70,11 +80,6 @@ const PARTS = {
       // draws the mesh fully transparent
       forceOpaque: true,
     }],
-    chart: {
-      title: 'Lorem ipsum, por mes',
-      sub: 'Datos inventados · conteo',
-      data: [['ene', 14], ['feb', 21], ['mar', 17], ['abr', 30], ['may', 26], ['jun', 35]],
-    },
   },
 };
 
@@ -438,7 +443,37 @@ requestAnimationFrame(frame);
 ------------------------------------------------------------------ */
 if (part.splat) import('./splat.js?v=1').then((m) => m.mountSplat(part.splat));
 
-if (part.survey) {
+if (part.story) {
+  const { reflection, qrCaption, imageCaption, image, imageAlt } = part.story;
+  document.getElementById('partDesc').textContent = reflection;
+  const dataSection = document.getElementById('dataHeading').closest('section');
+  dataSection.innerHTML = `
+    <h2 class="label">02 — Continúa en tu celular</h2>
+    <div class="story-block">
+      <p class="lede">${qrCaption}</p>
+      <div class="qr-placeholder" role="img" aria-label="Aquí va el código QR"></div>
+      <p class="lede">${imageCaption}</p>
+      <img class="story-poster" src="${image}" alt="${imageAlt}">
+    </div>`;
+} else if (part.flourish) {
+  const { id, kind = 'heatmap', title, sub, note } = part.flourish;
+  document.getElementById('chartTitle').firstChild.textContent = title;
+  document.getElementById('chartSub').textContent = sub;
+  document.getElementById('tableToggle').hidden = true;
+  const chartEl = document.getElementById('chart');
+  chartEl.classList.add('flourish-chart');
+  chartEl.innerHTML = `<div class="flourish-embed flourish-${kind}" data-src="visualisation/${id}"><noscript><img src="https://public.flourish.studio/visualisation/${id}/thumbnail" width="100%" alt="${title}"></noscript></div>`;
+  const noteEl = document.createElement('p');
+  noteEl.className = 'chart-note';
+  note.split('\n').forEach((line, i) => {
+    if (i) noteEl.append(document.createElement('br'));
+    noteEl.append(line);
+  });
+  chartEl.after(noteEl);
+  const script = document.createElement('script');
+  script.src = 'https://public.flourish.studio/resources/embed.js';
+  document.body.append(script);
+} else if (part.survey) {
   mountSurvey({
     chartEl: document.getElementById('chart'),
     titleEl: document.getElementById('chartTitle'),
@@ -532,4 +567,12 @@ if (part.survey) {
   toggle.addEventListener('click', () => {
     const showTable = tableWrap.hidden;
     tableWrap.hidden = !showTable;
-    chartEl.hi
+    chartEl.hidden = showTable;
+    toggle.textContent = showTable ? 'Ver como gráfica' : 'Ver como tabla';
+    toggle.setAttribute('aria-expanded', String(showTable));
+  });
+
+  drawChart();
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawChart, 120); });
+}

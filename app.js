@@ -26,11 +26,11 @@ const COLORS = {
 const HOTSPOTS = [
   { id: 'head',  name: 'Cabeza',          desc: 'El maquillaje juega un papel importante en las comunidades alternativas debido a su accesibilidad y el papel histórico que ha jugado en marcarse como “diferente”. Esta sección del proyecto se centra en explorar la autoexpresión a través del maquillaje.',
     index: '01', pos: [0, 170, -1.8],   size: 26, zoom: 95 },
-  { id: 'arm',   name: 'Brazo derecho',   desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero, sed cursus ante dapibus diam.',
+  { id: 'arm',   name: 'Brazo derecho',   desc: 'Los tatuajes pueden contarnos una historia y pueden tener significados especiales.',
     index: '02', pos: [38.3, 103.8, 4.3], size: 22, zoom: 105 },
-  { id: 'thigh', name: 'Muslo izquierdo', desc: 'Sed nisi nulla, quis sem at nibh elementum imperdiet. Duis sagittis ipsum, praesent mauris fusce nec tellus sed augue semper porta.',
+  { id: 'thigh', name: 'Muslo izquierdo', desc: 'Se realizó una encuesta para poder saber sobre los tatuajes a nuestro alrededor.',
     index: '03', pos: [-9.6, 72.4, 4],   size: 22, zoom: 110 },
-  { id: 'abdomen', name: 'Abdomen',      desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris massa vestibulum lacinia arcu eget nulla.',
+  { id: 'abdomen', name: 'Abdomen',      desc: 'Algunos de estos procedimientos de remoción de tatuajes puede llegar a ser muy costosos',
     index: '04', pos: [0, 107, 5],       size: 22, zoom: 110 },
 ];
 
